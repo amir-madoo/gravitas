@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gravitas" />
+  <meta name="theme-color" content="#0C0D10" />
+  <meta name="color-scheme" content="dark" />
+  <title>Gravitas — Presence, Communication &amp; Worldview</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <h1>Gravitas</h1>
+        <span class="date-sub" id="todayDateLabel"></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="quickSpeakBtn" type="button" aria-label="Start 90 second speaking timer">🎙 90s</button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings and Backup">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tab-strip" id="tabStrip" aria-label="Main views">
+      <button type="button" class="tab-btn active" data-tab="daily">Daily</button>
+      <button type="button" class="tab-btn" data-tab="modules">Modules</button>
+      <button type="button" class="tab-btn" data-tab="revise">Revise</button>
+    </nav>
+  </header>
+
+  <main class="container" id="appMain"></main>
+
+  <!-- Floating Speaking / Drill Timer -->
+  <div class="timer-bar" id="timerBar" role="status" aria-live="polite">
+    <div class="timer-left">
+      <div class="timer-clock" id="timerClock">01:30</div>
+      <div class="timer-label" id="timerLabel">Speaking Drill</div>
+    </div>
+    <div class="timer-btns">
+      <button class="t-btn" id="timerMinus" type="button">-15s</button>
+      <button class="t-btn" id="timerPlus" type="button">+15s</button>
+      <button class="t-btn" id="timerToggle" type="button">Pause</button>
+      <button class="t-btn" id="timerClose" type="button" aria-label="Close timer">✕</button>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>Timers &amp; Backup</h2>
+        <button class="secondary-btn" id="closeSettingsBtn" type="button">Done</button>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-title">Speaking &amp; Reading Timers</div>
+        <div class="setting-desc">Practice crisp, timed delivery without rambling.</div>
+        <div class="btn-row">
+          <button class="secondary-btn preset-timer-btn" data-sec="60" data-label="60s Elevator Answer" type="button">60s Pitch</button>
+          <button class="secondary-btn preset-timer-btn" data-sec="90" data-label="90s PREP Speaking" type="button">90s PREP</button>
+          <button class="secondary-btn preset-timer-btn" data-sec="120" data-label="2m Impromptu Talk" type="button">2m Impromptu</button>
+          <button class="secondary-btn preset-timer-btn" data-sec="600" data-label="10m Macro Reading" type="button">10m Reading</button>
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-title">Backup &amp; Restore</div>
+        <div class="setting-desc">Saved locally on your phone. Export a JSON backup occasionally so clearing Safari or switching phones keeps your progress and spaced-repetition deck intact.</div>
+        <div class="btn-row">
+          <button class="secondary-btn" id="exportBtn" type="button">Download Backup</button>
+          <button class="secondary-btn" id="copyBackupBtn" type="button">Copy JSON</button>
+          <button class="secondary-btn" id="importTriggerBtn" type="button">Import Backup</button>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none" />
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-title">Reset</div>
+        <div class="btn-row">
+          <button class="danger-btn" id="resetDataBtn" type="button">Erase All Saved Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script defer src="./content.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
